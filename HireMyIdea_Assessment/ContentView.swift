@@ -19,7 +19,6 @@ struct ContentView: View {
                     bodyMetabolicCard
                     symptomTrendsCard
                     lifestyleImpactCard
-                    stabilitySummaryCard
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 16)
@@ -240,25 +239,6 @@ struct ContentView: View {
                     .foregroundStyle(Color(hex: "#8A868B"))
             }
             .padding(16)
-            .background(.white.opacity(0.9))
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-        }
-    }
-
-    private var stabilitySummaryCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(viewModel.stabilitySummaryTitle)
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(Color(hex: "#1F1E20"))
-
-            VStack(alignment: .leading, spacing: 8) {
-                Text(viewModel.stabilitySummaryDescription)
-                    .font(.system(size: 14, weight: .regular))
-                    .foregroundStyle(Color(hex: "#676268"))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
             .background(.white.opacity(0.9))
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
