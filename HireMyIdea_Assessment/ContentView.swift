@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var viewModel = InsightsViewModel()
+    @State private var viewModel = InsightsViewModel()
 
     var body: some View {
         NavigationStack {

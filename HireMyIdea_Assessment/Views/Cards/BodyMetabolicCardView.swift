@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct BodyMetabolicCardView: View {
-    @ObservedObject var viewModel: InsightsViewModel
+    @Bindable var viewModel: InsightsViewModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

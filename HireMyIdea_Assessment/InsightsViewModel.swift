@@ -1,15 +1,16 @@
 import Foundation
 import SwiftUI
-import Combine
+import Observation
 
+@Observable
 @MainActor
-final class InsightsViewModel: ObservableObject {
+final class InsightsViewModel {
     enum WeightRange: String, CaseIterable, Sendable {
         case monthly = "Monthly"
         case weekly = "Weekly"
     }
 
-    @Published var selectedWeightRange: WeightRange = .monthly
+    var selectedWeightRange: WeightRange = .monthly
 
     let screenTitle = "Insights"
     let heroDescription = "Based on your recent logs and symptom patterns."
