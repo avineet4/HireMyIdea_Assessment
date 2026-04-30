@@ -1,0 +1,63 @@
+import Foundation
+import SwiftUI
+import Combine
+
+@MainActor
+final class InsightsViewModel: ObservableObject {
+    enum WeightRange: String, CaseIterable, Sendable {
+        case monthly = "Monthly"
+        case weekly = "Weekly"
+    }
+
+    @Published var selectedWeightRange: WeightRange = .monthly
+
+    let screenTitle = "Insights"
+    let heroDescription = "Based on your recent logs and symptom patterns."
+    let heroScoreTitle = "Stability Score"
+    let heroScoreValue = "78%"
+    let heroMonths = ["Jan", "Feb", "Mar", "Apr"]
+    let highlightedHeroMonth = "Mar"
+    let heroStatus = "Stability\nImproving"
+    let cycleTrendsTitle = "Cycle Trends"
+    let bodyMetabolicTitle = "Body & Metabolic Trends"
+    let bodySignalsTitle = "Body Signals"
+    let weightTitle = "Your weight"
+    let weightSubtitle = "in kg"
+    let symptomTrendsTitle = "Symptom Trends"
+    let symptomComparisonSubtitle = "Compared to last cycle"
+    let lifestyleImpactTitle = "Lifestyle Impact"
+    let correlationStrengthTitle = "Correlation Strength"
+    let lifestyleTimeRange = "4 months"
+    let stabilitySummaryTitle = "Stability Summary"
+    let stabilitySummaryDescription = "You are trending toward better hormonal stability this month."
+
+    let heroMonthlyBars: [HeroBar] = [
+        HeroBar(height: 42, colorHex: "#FFC6D4", opacity: 0.45),
+        HeroBar(height: 52, colorHex: "#CDB0FF", opacity: 0.50),
+        HeroBar(height: 65, colorHex: "#8A61E8", opacity: 0.85),
+        HeroBar(height: 58, colorHex: "#84B5A1", opacity: 0.55)
+    ]
+
+    let cycleDayValues: [CycleDayEntry] = [28, 30, 28, 32, 28, 28].map(CycleDayEntry.init(value:))
+    let bodySignalLevels: [BodySignalLevel] = [25, 50, 75].map(BodySignalLevel.init(value:))
+
+    let symptomRows: [SymptomRow] = [
+        SymptomRow(percentText: "31%", name: "Bloating", colorHex: "#B4A8DA"),
+        SymptomRow(percentText: "21%", name: "Fatigue", colorHex: "#E99597"),
+        SymptomRow(percentText: "17%", name: "Acne", colorHex: "#6E8C82"),
+        SymptomRow(percentText: "30%", name: "Mood", colorHex: "#F5C3C4")
+    ]
+
+    let lifestyleRows: [LifestyleImpactRow] = [
+        LifestyleImpactRow(title: "Sleep", progress: 0.82),
+        LifestyleImpactRow(title: "Hydrate", progress: 0.62),
+        LifestyleImpactRow(title: "Caffeine", progress: 0.41),
+        LifestyleImpactRow(title: "Exercise", progress: 0.76)
+    ]
+
+    let tabs: [BottomTab] = [
+        BottomTab(iconName: "house", title: "Home", isSelected: false),
+        BottomTab(iconName: "plus.square", title: "Track", isSelected: false),
+        BottomTab(iconName: "sparkles", title: "Insights", isSelected: true)
+    ]
+}

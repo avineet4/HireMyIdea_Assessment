@@ -1,0 +1,39 @@
+import Foundation
+import CoreGraphics
+
+struct HeroBar: Identifiable, Hashable, Sendable {
+    let id = UUID()
+    let height: CGFloat
+    let colorHex: String
+    let opacity: Double
+}
+
+struct CycleDayEntry: Identifiable, Hashable, Sendable {
+    let id = UUID()
+    let value: Int
+}
+
+struct BodySignalLevel: Identifiable, Hashable, Sendable {
+    let id = UUID()
+    let value: Int
+}
+
+struct SymptomRow: Identifiable, Hashable, Sendable {
+    let id = UUID()
+    let percentText: String
+    let name: String
+    let colorHex: String
+}
+
+struct LifestyleImpactRow: Identifiable, Hashable, Sendable {
+    let id = UUID()
+    let title: String
+    let progress: CGFloat
+}
+
+struct BottomTab: Identifiable, Hashable, Sendable {
+    let id = UUID()
+    let iconName: String
+    let title: String
+    let isSelected: Bool
+}
