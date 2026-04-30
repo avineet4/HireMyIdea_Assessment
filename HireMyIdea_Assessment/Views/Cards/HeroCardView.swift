@@ -8,13 +8,15 @@ struct HeroCardView: View {
             Text(viewModel.stabilitySummaryTitle)
                 .font(.system(size: 18, weight: .semibold))
                 .foregroundStyle(Color(hex: "#1F1E20"))
+                .padding(.trailing, 20)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             VStack(spacing: 10) {
                 Text(viewModel.heroDescription)
                     .font(.system(size: 14, weight: .regular))
                     .foregroundStyle(Color(hex: "#6B676B"))
 
-                HStack {
+                VStack {
                     Text(viewModel.heroScoreTitle)
                         .font(.system(size: 16, weight: .regular))
                         .foregroundStyle(Color(hex: "#1F1E20"))
@@ -23,6 +25,7 @@ struct HeroCardView: View {
                         .font(.system(size: 22, weight: .semibold))
                         .foregroundStyle(Color(hex: "#1F1E20"))
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
 
                 HStack(spacing: 12) {
                     ForEach(viewModel.heroMonthlyBars) { bar in
@@ -53,10 +56,10 @@ struct HeroCardView: View {
                     }
                 }
 
-                Text(viewModel.heroStatus)
-                    .font(.system(size: 13, weight: .medium))
-                    .foregroundStyle(Color(hex: "#1F1E20"))
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                // Text(viewModel.heroStatus)
+                //     .font(.system(size: 13, weight: .medium))
+                //     .foregroundStyle(Color(hex: "#1F1E20"))
+                //     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(16)
             .background(.white.opacity(0.92))
