@@ -15,8 +15,9 @@ final class InsightsViewModel: ObservableObject {
     let heroDescription = "Based on your recent logs and symptom patterns."
     let heroScoreTitle = "Stability Score"
     let heroScoreValue = "78%"
-    let heroMonths = ["Jan", "Feb", "Mar", "Apr"]
+    let heroMonths = ["Jan", "Feb", "Apr", "Mar"]
     let highlightedHeroMonth = "Mar"
+    let heroAmountLabels = ["24d", "28d", "32d"]
     let heroStatus = "Stability\nImproving"
     let cycleTrendsTitle = "Cycle Trends"
     let bodyMetabolicTitle = "Body & Metabolic Trends"
@@ -39,7 +40,9 @@ final class InsightsViewModel: ObservableObject {
     ]
 
     let cycleDayValues: [CycleDayEntry] = [28, 30, 28, 32, 28, 28].map(CycleDayEntry.init(value:))
+    let cycleMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
     let bodySignalLevels: [BodySignalLevel] = [25, 50, 75].map(BodySignalLevel.init(value:))
+    let bodySignalMonths = ["Jan", "Feb", "Mar", "Apr", "May"]
 
     let symptomRows: [SymptomRow] = [
         SymptomRow(percentText: "31%", name: "Bloating", colorHex: "#B4A8DA"),
