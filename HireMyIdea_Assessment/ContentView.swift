@@ -26,7 +26,7 @@ struct ContentView: View {
             }
             .background(alignment: .topLeading) {
                 ZStack(alignment: .topLeading) {
-                    Color(hex: "#F5FAF9")
+                    Color(.systemGroupedBackground)
                         .ignoresSafeArea()
 
                     Circle()
