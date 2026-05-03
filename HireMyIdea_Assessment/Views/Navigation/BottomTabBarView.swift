@@ -32,7 +32,7 @@ struct BottomTabBarView: View {
                 .overlay(
                     Image(systemName: "plus")
                         .font(.system(size: 30))
-                        .foregroundStyle(Color(hex: "#1F1E20"))
+                        .foregroundStyle(Color.primary)
                 )
         }
         .padding(.horizontal)
@@ -45,7 +45,7 @@ struct BottomTabBarView: View {
             Text(title)
                 .font(.system(size: 12, weight: .regular))
         }
-        .foregroundStyle(selected ? Color(hex: "#1F1E20") : Color.black.opacity(0.45))
+        .foregroundStyle(selected ? Color.primary : Color.secondary)
         .frame(maxWidth: .infinity)
     }
 }
