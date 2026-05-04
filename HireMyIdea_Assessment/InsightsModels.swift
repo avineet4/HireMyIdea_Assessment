@@ -29,6 +29,7 @@ struct LifestyleImpactRow: Identifiable, Hashable, Sendable {
     let id = UUID()
     let title: String
     let progress: CGFloat
+    let colorHex: String
 }
 
 struct BottomTab: Identifiable, Hashable, Sendable {

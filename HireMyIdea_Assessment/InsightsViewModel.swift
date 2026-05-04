@@ -16,7 +16,7 @@ final class InsightsViewModel {
     let heroDescription = "Based on your recent logs and symptom patterns."
     let heroScoreTitle = "Stability Score"
     let heroScoreValue = "78%"
-    let heroMonths = ["Jan", "Feb", "Apr", "Mar"]
+    let heroMonths = ["Jan", "Feb", "Mar", "Apr"]
     let highlightedHeroMonth = "Mar"
     let heroAmountLabels = ["24d", "28d", "32d"]
     let heroStatus = "Stability\nImproving"
@@ -52,11 +52,13 @@ final class InsightsViewModel {
         SymptomRow(percentText: "30%", name: "Mood", colorHex: "#F5C3C4")
     ]
 
+    let weightValues: [Double] = [28, 45, 35, 75, 55]
+
     let lifestyleRows: [LifestyleImpactRow] = [
-        LifestyleImpactRow(title: "Sleep", progress: 0.82),
-        LifestyleImpactRow(title: "Hydrate", progress: 0.62),
-        LifestyleImpactRow(title: "Caffeine", progress: 0.41),
-        LifestyleImpactRow(title: "Exercise", progress: 0.76)
+        LifestyleImpactRow(title: "Sleep", progress: 0.82, colorHex: "#B4A8DA"),
+        LifestyleImpactRow(title: "Hydrate", progress: 0.62, colorHex: "#E99597"),
+        LifestyleImpactRow(title: "Caffeine", progress: 0.41, colorHex: "#6E8C82"),
+        LifestyleImpactRow(title: "Exercise", progress: 0.76, colorHex: "#F5C3C4")
     ]
 
     let tabs: [BottomTab] = [
