@@ -25,7 +25,7 @@ final class InsightsViewModel {
     let bodySignalsTitle = "Body Signals"
     let weightTitle = "Your weight"
     let weightSubtitle = "in kg"
-    let symptomTrendsTitle = "Symptom Trends"
+    let symptomTrendsTitle = "Body Signals"
     let symptomComparisonSubtitle = "Compared to last cycle"
     let lifestyleImpactTitle = "Lifestyle Impact"
     let correlationStrengthTitle = "Correlation Strength"
