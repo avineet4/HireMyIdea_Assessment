@@ -25,7 +25,6 @@ final class InsightsViewModel {
     let highlightedHeroMonth = "Mar"
     let heroCycleDurationAxisLabels = ["32d", "28d", "24d"]
 
-    /// Horizontal position of the hero chart callout (center of highlighted month column).
     var heroChartHighlightXFraction: CGFloat {
         guard let index = heroMonths.firstIndex(of: highlightedHeroMonth) else {
             return 0.625
@@ -107,7 +106,6 @@ final class InsightsViewModel {
     let monthlyWeightValues: [Double] = [28, 45, 35, 75, 55]
     let weeklyWeightValues: [Double] = [55, 48, 39, 60, 37, 40, 39]
 
-    /// Spline / scatter normalization (shared by chart and markers).
     let weightChartValueFloor: CGFloat = 25
     let weightChartValueSpan: CGFloat = 50
     let weightChartYAxisLabels = ["75", "50", "25"]

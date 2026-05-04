@@ -1,7 +1,6 @@
 import CoreGraphics
 import Foundation
 
-/// UI-free layout helpers used by `InsightsViewModel` (MVVM: domain/geometry separate from SwiftUI views).
 enum InsightsChartGeometry {
     static func symptomDonutSegments(rows: [SymptomRow]) -> [SymptomDonutSegmentLayout] {
         let percentages = rows.map { parsePercentage($0.percentText) }
