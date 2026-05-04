@@ -1,5 +1,5 @@
+import CoreGraphics
 import Foundation
-import SwiftUI
 import Observation
 
 @Observable
@@ -13,12 +13,25 @@ final class InsightsViewModel {
 
     var selectedWeightRange: WeightRange = .monthly
 
+    func selectWeightRange(_ range: WeightRange) {
+        selectedWeightRange = range
+    }
+
     let screenTitle = "Insights"
     let heroDescription = "Based on your recent logs and symptom patterns."
     let heroScoreTitle = "Stability Score"
     let heroScoreValue = "78%"
     let heroMonths = ["Jan", "Feb", "Mar", "Apr"]
     let highlightedHeroMonth = "Mar"
+    let heroCycleDurationAxisLabels = ["32d", "28d", "24d"]
+
+    /// Horizontal position of the hero chart callout (center of highlighted month column).
+    var heroChartHighlightXFraction: CGFloat {
+        guard let index = heroMonths.firstIndex(of: highlightedHeroMonth) else {
+            return 0.625
+        }
+        return (CGFloat(index) + 0.5) / CGFloat(max(heroMonths.count, 1))
+    }
     let heroAmountLabels = ["24d", "28d", "32d"]
     let heroStatus = "Stability\nImproving"
     let cycleTrendsTitle = "Cycle Trends"
@@ -27,6 +40,7 @@ final class InsightsViewModel {
     let weightTitle = "Your weight"
     let weightSubtitle = "in kg"
     let symptomTrendsTitle = "Body Signals"
+    let symptomTrendsCardHeading = "Symptom Trends"
     let symptomComparisonSubtitle = "Compared to last cycle"
     let lifestyleImpactTitle = "Lifestyle Impact"
     let correlationStrengthTitle = "Correlation Strength"
@@ -85,15 +99,28 @@ final class InsightsViewModel {
         SymptomRow(percentText: "30%", name: "Mood", colorHex: "#F5C3C4")
     ]
 
+    var symptomDonutSegments: [SymptomDonutSegmentLayout] {
+        InsightsChartGeometry.symptomDonutSegments(rows: symptomRows)
+    }
+
     // Body & Metabolic Trends (example datasets for the toggle)
     let monthlyWeightValues: [Double] = [28, 45, 35, 75, 55]
     let weeklyWeightValues: [Double] = [55, 48, 39, 60, 37, 40, 39]
+
+    /// Spline / scatter normalization (shared by chart and markers).
+    let weightChartValueFloor: CGFloat = 25
+    let weightChartValueSpan: CGFloat = 50
+    let weightChartYAxisLabels = ["75", "50", "25"]
 
     var weightValues: [Double] {
         switch selectedWeightRange {
         case .monthly: monthlyWeightValues
         case .weekly: weeklyWeightValues
         }
+    }
+
+    var weightChartDisplayValues: [CGFloat] {
+        weightValues.map { CGFloat($0) }
     }
 
     let monthlyBodySignalMonths = ["Jan", "Feb", "Mar", "Apr", "May"]
@@ -112,6 +139,12 @@ final class InsightsViewModel {
         LifestyleImpactRow(title: "Caffeine", progress: 0.41, colorHex: "#6E8C82"),
         LifestyleImpactRow(title: "Exercise", progress: 0.76, colorHex: "#F5C3C4")
     ]
+
+    let lifestyleCorrelationBlockCount = 9
+
+    func lifestyleCorrelationActiveBlockCount(progress: CGFloat) -> Int {
+        Int((progress * CGFloat(lifestyleCorrelationBlockCount)).rounded())
+    }
 
     let tabs: [BottomTab] = [
         BottomTab(iconName: "house", title: "Home", isSelected: false),

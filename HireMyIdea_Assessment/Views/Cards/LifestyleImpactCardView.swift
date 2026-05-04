@@ -46,9 +46,9 @@ struct LifestyleImpactCardView: View {
     }
 
     private func impactRow(_ title: String, progress: CGFloat, colorHex: String) -> some View {
-        let totalBlocks = 9
-        let activeBlocks = Int((progress * CGFloat(totalBlocks)).rounded())
-        
+        let totalBlocks = viewModel.lifestyleCorrelationBlockCount
+        let activeBlocks = viewModel.lifestyleCorrelationActiveBlockCount(progress: progress)
+
         return HStack(spacing: 12) {
             Text(title)
                 .font(.system(size: 11, weight: .medium))

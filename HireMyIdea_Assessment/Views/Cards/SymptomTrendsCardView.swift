@@ -12,7 +12,7 @@ struct SymptomTrendsCardView: View {
 
             VStack(alignment: .leading, spacing: 24) {
                 VStack(alignment: .leading, spacing: 7) {
-                    Text("Symptom Trends")
+                    Text(viewModel.symptomTrendsCardHeading)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(Color.primary)
 
@@ -30,36 +30,30 @@ struct SymptomTrendsCardView: View {
 
                     ZStack {
                         // Drawing Arcs
-                        ForEach(Array(viewModel.symptomRows.enumerated()), id: \.element.id) { index, row in
-                            let (start, end) = segmentAngles(for: index)
-                            
+                        ForEach(viewModel.symptomDonutSegments) { segment in
                             Circle()
-                                .trim(from: start, to: end)
+                                .trim(from: segment.trimStart, to: segment.trimEnd)
                                 .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .butt))
-                                .foregroundStyle(segmentStrokeGradient(colorHex: row.colorHex, start: start, end: end))
+                                .foregroundStyle(
+                                    segmentStrokeGradient(colorHex: segment.colorHex, start: segment.trimStart, end: segment.trimEnd)
+                                )
                                 .frame(width: radius * 2, height: radius * 2)
                                 .position(x: center.x, y: center.y)
                                 // start drawing from top (angle -90)
                                 .rotationEffect(.degrees(-90), anchor: .center)
                         }
-                        
+
                         // Drawing Floating Labels
-                        ForEach(Array(viewModel.symptomRows.enumerated()), id: \.element.id) { index, row in
-                            let (start, end) = segmentAngles(for: index)
-                            let midAngle = (start + end) / 2
-                            // Convert midAngle to radians, offset by -90 degrees (-pi/2)
-                            let radians = (midAngle * 360 - 90) * .pi / 180
-                            
-                            // Position the label to start from the middle of the ring and end outside
+                        ForEach(viewModel.symptomDonutSegments) { segment in
                             let labelRadius = radius + (lineWidth / 2)
-                            let xOffset = CGFloat(cos(radians)) * labelRadius
-                            let yOffset = CGFloat(sin(radians)) * labelRadius
-                            
+                            let xOffset = cos(segment.labelAngleRadians) * labelRadius
+                            let yOffset = sin(segment.labelAngleRadians) * labelRadius
+
                             VStack(spacing: 2) {
-                                Text(row.percentText)
+                                Text(segment.percentText)
                                     .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(Color.primary)
-                                Text(row.name)
+                                Text(segment.name)
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(Color.primary)
                             }
@@ -81,28 +75,6 @@ struct SymptomTrendsCardView: View {
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             .shadow(color: .black.opacity(0.04), radius: 10, x: 0, y: 4)
         }
-    }
-    
-    // Calculates the normalized start and end (0.0 to 1.0) for the trim based on the percentage
-    private func segmentAngles(for index: Int) -> (CGFloat, CGFloat) {
-        let percentages = viewModel.symptomRows.map { parsePercentage($0.percentText) }
-        let total = percentages.reduce(0, +)
-        
-        var currentStart: CGFloat = 0
-        for i in 0..<index {
-            currentStart += percentages[i] / total
-        }
-        
-        let end = currentStart + (percentages[index] / total)
-        return (currentStart, end)
-    }
-    
-    private func parsePercentage(_ text: String) -> CGFloat {
-        let numericString = text.replacingOccurrences(of: "%", with: "")
-        if let val = Double(numericString) {
-            return CGFloat(val)
-        }
-        return 0
     }
 
     private func segmentStrokeGradient(colorHex: String, start: CGFloat, end: CGFloat) -> AngularGradient {

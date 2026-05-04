@@ -3,14 +3,6 @@ import SwiftUI
 struct BodyMetabolicCardView: View {
     @Bindable var viewModel: InsightsViewModel
 
-    private var weightValues: [CGFloat] {
-        viewModel.weightValues.map { CGFloat($0) }
-    }
-
-    private var xAxisLabels: [String] {
-        viewModel.bodySignalXAxisLabels
-    }
-    
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text(viewModel.bodyMetabolicTitle)
@@ -34,7 +26,7 @@ struct BodyMetabolicCardView: View {
                             let isSelected = viewModel.selectedWeightRange == range
                             Button {
                                 withAnimation(.spring(response: 0.28, dampingFraction: 0.9)) {
-                                    viewModel.selectedWeightRange = range
+                                    viewModel.selectWeightRange(range)
                                 }
                             } label: {
                                 Text(range.rawValue)
@@ -58,11 +50,12 @@ struct BodyMetabolicCardView: View {
                 VStack(spacing: 12) {
                     HStack(spacing: 16) {
                         VStack {
-                            Text("75")
-                            Spacer()
-                            Text("50")
-                            Spacer()
-                            Text("25")
+                            ForEach(Array(viewModel.weightChartYAxisLabels.enumerated()), id: \.offset) { index, label in
+                                Text(label)
+                                if index < viewModel.weightChartYAxisLabels.count - 1 {
+                                    Spacer()
+                                }
+                            }
                         }
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(Color.primary)
@@ -82,7 +75,11 @@ struct BodyMetabolicCardView: View {
                                 }
                                 
                                 Group {
-                                    WeightSplineShape(values: weightValues)
+                                    WeightSplineShape(
+                                        values: viewModel.weightChartDisplayValues,
+                                        valueFloor: viewModel.weightChartValueFloor,
+                                        valueSpan: viewModel.weightChartValueSpan
+                                    )
                                         .fill(
                                             LinearGradient(
                                                 colors: [Color.pink.opacity(0.3), Color.pink.opacity(0.0)],
@@ -91,7 +88,12 @@ struct BodyMetabolicCardView: View {
                                             )
                                         )
                                     
-                                    WeightSplineShape(values: weightValues, isLine: true)
+                                    WeightSplineShape(
+                                        values: viewModel.weightChartDisplayValues,
+                                        isLine: true,
+                                        valueFloor: viewModel.weightChartValueFloor,
+                                        valueSpan: viewModel.weightChartValueSpan
+                                    )
                                         .stroke(
                                             LinearGradient(
                                                 colors: [Color.pink.opacity(0.8), Color.pink.opacity(0.4)],
@@ -101,10 +103,13 @@ struct BodyMetabolicCardView: View {
                                             lineWidth: 2
                                         )
                                     
-                                    let step = proxy.size.width / CGFloat(max(weightValues.count, 1))
-                                    ForEach(Array(weightValues.enumerated()), id: \.offset) { index, value in
+                                    let values = viewModel.weightChartDisplayValues
+                                    let step = proxy.size.width / CGFloat(max(values.count, 1))
+                                    let floor = viewModel.weightChartValueFloor
+                                    let span = viewModel.weightChartValueSpan
+                                    ForEach(Array(values.enumerated()), id: \.offset) { index, value in
                                         let x = (CGFloat(index) + 0.5) * step
-                                        let normalizedY = 1.0 - ((value - 25) / 50)
+                                        let normalizedY = 1.0 - ((value - floor) / span)
                                         let y = normalizedY * proxy.size.height
                                         
                                         Circle()
@@ -134,7 +139,7 @@ struct BodyMetabolicCardView: View {
                     HStack {
                         Spacer().frame(width: 30)
                         HStack {
-                            ForEach(xAxisLabels, id: \.self) { label in
+                            ForEach(viewModel.bodySignalXAxisLabels, id: \.self) { label in
                                 Text(label)
                                     .font(.system(size: 11, weight: .regular))
                                     .foregroundStyle(Color.primary)
@@ -159,17 +164,19 @@ struct BodyMetabolicCardView: View {
 struct WeightSplineShape: Shape {
     var values: [CGFloat]
     var isLine: Bool = false
-    
+    var valueFloor: CGFloat = 25
+    var valueSpan: CGFloat = 50
+
     func path(in rect: CGRect) -> Path {
         var path = Path()
         guard values.count > 1 else { return path }
-        
+
         let step = rect.width / CGFloat(values.count)
         var corePoints: [CGPoint] = []
-        
+
         for (index, value) in values.enumerated() {
             let x = (CGFloat(index) + 0.5) * step
-            let normalizedY = 1.0 - ((value - 25) / 50)
+            let normalizedY = 1.0 - ((value - valueFloor) / valueSpan)
             let y = normalizedY * rect.height
             corePoints.append(CGPoint(x: x, y: y))
         }

@@ -28,11 +28,12 @@ struct HeroCardView: View {
                     HStack(spacing: 8) {
                         // Y-Axis
                         VStack {
-                            Text("32d")
-                            Spacer()
-                            Text("28d")
-                            Spacer()
-                            Text("24d")
+                            ForEach(Array(viewModel.heroCycleDurationAxisLabels.enumerated()), id: \.offset) { index, label in
+                                Text(label)
+                                if index < viewModel.heroCycleDurationAxisLabels.count - 1 {
+                                    Spacer()
+                                }
+                            }
                         }
                         .font(.system(size: 11, weight: .regular))
                         .foregroundStyle(Color.primary)
@@ -49,9 +50,7 @@ struct HeroCardView: View {
                                 WaveShape(isBackground: false)
                                     .fill(Color(hex: "#B4A8DA"))
 
-                                // Dashed line & Tooltip over 'Mar'
-                                // Mar is the 3rd element out of 4 -> centered at 5/8 of width
-                                let marX = proxy.size.width * 0.625
+                                let marX = proxy.size.width * viewModel.heroChartHighlightXFraction
                                 
                                 Path { path in
                                     path.move(to: CGPoint(x: marX, y: proxy.size.height))

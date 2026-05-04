@@ -30,6 +30,17 @@ struct SymptomRow: Identifiable, Hashable, Sendable {
     let colorHex: String
 }
 
+/// Precomputed donut layout for the symptom chart (view reads these; geometry lives off SwiftUI).
+struct SymptomDonutSegmentLayout: Identifiable, Sendable, Hashable {
+    let id: UUID
+    let trimStart: CGFloat
+    let trimEnd: CGFloat
+    let labelAngleRadians: CGFloat
+    let percentText: String
+    let name: String
+    let colorHex: String
+}
+
 struct LifestyleImpactRow: Identifiable, Hashable, Sendable {
     let id = UUID()
     let title: String
