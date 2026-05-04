@@ -31,8 +31,8 @@ struct BottomTabBarView: View {
                 .frame(width: 60, height: 60)
                 .overlay(
                     Image(systemName: "plus")
-                        .font(.system(size: 30))
-                        .foregroundStyle(Color.primary)
+                        .font(.system(size: 25))
+                        .foregroundStyle(Color.secondary)
                 )
         }
         .padding(.horizontal)
