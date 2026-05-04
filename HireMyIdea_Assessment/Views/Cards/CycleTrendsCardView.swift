@@ -58,7 +58,6 @@ struct CycleTrendsCardView: View {
         }
     }
 
-    /// Right chevron: new page enters from trailing, old exits to leading. Left chevron: the reverse.
     private func cycleTrendPageTransition(forward: Bool) -> AnyTransition {
         if forward {
             AnyTransition.asymmetric(

@@ -19,7 +19,6 @@ struct BodyMetabolicCardView: View {
                 .padding(.leading, 4)
 
             VStack(spacing: 24) {
-                // Header
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(viewModel.weightTitle)
@@ -56,10 +55,8 @@ struct BodyMetabolicCardView: View {
                     .frame(width: 144, height: 36)
                 }
                 
-                // Chart Area
                 VStack(spacing: 12) {
                     HStack(spacing: 16) {
-                        // Y-Axis
                         VStack {
                             Text("75")
                             Spacer()
@@ -73,7 +70,6 @@ struct BodyMetabolicCardView: View {
                         
                         GeometryReader { proxy in
                             ZStack {
-                                // Horizontal Grid Lines
                                 VStack(spacing: 0) {
                                     DashedLine().stroke(style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
                                         .foregroundStyle(Color.secondary.opacity(0.2)).frame(height: 1)
@@ -86,7 +82,6 @@ struct BodyMetabolicCardView: View {
                                 }
                                 
                                 Group {
-                                    // Spline Chart Area & Line
                                     WeightSplineShape(values: weightValues)
                                         .fill(
                                             LinearGradient(
@@ -106,7 +101,6 @@ struct BodyMetabolicCardView: View {
                                             lineWidth: 2
                                         )
                                     
-                                    // Data Points
                                     let step = proxy.size.width / CGFloat(max(weightValues.count, 1))
                                     ForEach(Array(weightValues.enumerated()), id: \.offset) { index, value in
                                         let x = (CGFloat(index) + 0.5) * step
@@ -137,9 +131,8 @@ struct BodyMetabolicCardView: View {
                         .frame(height: 140)
                     }
                     
-                    // X-Axis
                     HStack {
-                        Spacer().frame(width: 30) // Y-axis offset
+                        Spacer().frame(width: 30)
                         HStack {
                             ForEach(xAxisLabels, id: \.self) { label in
                                 Text(label)
@@ -181,7 +174,6 @@ struct WeightSplineShape: Shape {
             corePoints.append(CGPoint(x: x, y: y))
         }
         
-        // Extend the curve to the chart's horizontal edges.
         let points: [CGPoint] =
             [CGPoint(x: 0, y: corePoints.first?.y ?? 0)]
             + corePoints

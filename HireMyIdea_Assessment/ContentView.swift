@@ -48,6 +48,9 @@ struct ContentView: View {
                 }
                 .sharedBackgroundVisibility(.hidden)
             }
+            .task {
+                await viewModel.refreshCycleTrendData()
+            }
         }
     }
 }

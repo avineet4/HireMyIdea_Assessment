@@ -5,6 +5,7 @@ import Observation
 @Observable
 @MainActor
 final class InsightsViewModel {
+    @ObservationIgnored private let insightsRepository = InsightsMockRepository()
     enum WeightRange: String, CaseIterable, Sendable {
         case monthly = "Monthly"
         case weekly = "Weekly"
@@ -42,10 +43,16 @@ final class InsightsViewModel {
 
     private(set) var cycleTrendPageIndex: Int = 0
 
-    let cycleTrendPages: [CycleTrendPage] = [
-        CycleTrendPage(months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], values: [28, 30, 28, 32, 28, 28]),
-        CycleTrendPage(months: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], values: [29, 31, 28, 30, 29, 32]),
-    ]
+    private(set) var cycleTrendPages: [CycleTrendPage] = InsightsSeedData.cycleTrendPages
+
+    func refreshCycleTrendData() async {
+        let pages = await insightsRepository.fetchCycleTrendPages()
+        guard !Task.isCancelled else { return }
+        cycleTrendPages = pages
+        if !pages.isEmpty {
+            cycleTrendPageIndex = min(cycleTrendPageIndex, pages.count - 1)
+        }
+    }
 
     var cycleTrendDisplayedValues: [Int] {
         guard cycleTrendPageIndex < cycleTrendPages.count else { return [] }
