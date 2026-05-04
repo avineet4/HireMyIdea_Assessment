@@ -52,7 +52,26 @@ final class InsightsViewModel {
         SymptomRow(percentText: "30%", name: "Mood", colorHex: "#F5C3C4")
     ]
 
-    let weightValues: [Double] = [28, 45, 35, 75, 55]
+    // Body & Metabolic Trends (example datasets for the toggle)
+    let monthlyWeightValues: [Double] = [28, 45, 35, 75, 55]
+    let weeklyWeightValues: [Double] = [55, 48, 39, 60, 37, 40, 39]
+
+    var weightValues: [Double] {
+        switch selectedWeightRange {
+        case .monthly: monthlyWeightValues
+        case .weekly: weeklyWeightValues
+        }
+    }
+
+    let monthlyBodySignalMonths = ["Jan", "Feb", "Mar", "Apr", "May"]
+    let weeklyBodySignalDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+    var bodySignalXAxisLabels: [String] {
+        switch selectedWeightRange {
+        case .monthly: monthlyBodySignalMonths
+        case .weekly: weeklyBodySignalDays
+        }
+    }
 
     let lifestyleRows: [LifestyleImpactRow] = [
         LifestyleImpactRow(title: "Sleep", progress: 0.82, colorHex: "#B4A8DA"),
