@@ -13,6 +13,11 @@ struct CycleDayEntry: Identifiable, Hashable, Sendable {
     let value: Int
 }
 
+struct CycleTrendPage: Sendable {
+    let months: [String]
+    let values: [Int]
+}
+
 struct BodySignalLevel: Identifiable, Hashable, Sendable {
     let id = UUID()
     let value: Int

@@ -40,8 +40,34 @@ final class InsightsViewModel {
         HeroBar(height: 58, colorHex: "#84B5A1", opacity: 0.55)
     ]
 
-    let cycleDayValues: [CycleDayEntry] = [28, 30, 28, 32, 28, 28].map(CycleDayEntry.init(value:))
-    let cycleMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+    private(set) var cycleTrendPageIndex: Int = 0
+
+    let cycleTrendPages: [CycleTrendPage] = [
+        CycleTrendPage(months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"], values: [28, 30, 28, 32, 28, 28]),
+        CycleTrendPage(months: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], values: [29, 31, 28, 30, 29, 32]),
+    ]
+
+    var cycleTrendDisplayedValues: [Int] {
+        guard cycleTrendPageIndex < cycleTrendPages.count else { return [] }
+        return cycleTrendPages[cycleTrendPageIndex].values
+    }
+
+    var cycleTrendDisplayedMonths: [String] {
+        guard cycleTrendPageIndex < cycleTrendPages.count else { return [] }
+        return cycleTrendPages[cycleTrendPageIndex].months
+    }
+
+    func cycleTrendShowPreviousPage() {
+        let n = cycleTrendPages.count
+        guard n > 0 else { return }
+        cycleTrendPageIndex = (cycleTrendPageIndex - 1 + n) % n
+    }
+
+    func cycleTrendShowNextPage() {
+        let n = cycleTrendPages.count
+        guard n > 0 else { return }
+        cycleTrendPageIndex = (cycleTrendPageIndex + 1) % n
+    }
     let bodySignalLevels: [BodySignalLevel] = [25, 50, 75].map(BodySignalLevel.init(value:))
     let bodySignalMonths = ["Jan", "Feb", "Mar", "Apr", "May"]
 
