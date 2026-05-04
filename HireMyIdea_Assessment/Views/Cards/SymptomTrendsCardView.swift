@@ -35,10 +35,8 @@ struct SymptomTrendsCardView: View {
                             
                             Circle()
                                 .trim(from: start, to: end)
-                                .stroke(
-                                    LinearGradient(colors: [Color(hex: row.colorHex), Color(hex: row.colorHex).opacity(0.6)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                                    style: StrokeStyle(lineWidth: lineWidth, lineCap: .butt)
-                                )
+                                .stroke(style: StrokeStyle(lineWidth: lineWidth, lineCap: .butt))
+                                .foregroundStyle(segmentStrokeGradient(colorHex: row.colorHex, start: start, end: end))
                                 .frame(width: radius * 2, height: radius * 2)
                                 .position(x: center.x, y: center.y)
                                 // start drawing from top (angle -90)
@@ -105,6 +103,16 @@ struct SymptomTrendsCardView: View {
             return CGFloat(val)
         }
         return 0
+    }
+
+    private func segmentStrokeGradient(colorHex: String, start: CGFloat, end: CGFloat) -> AngularGradient {
+        let base = Color(hex: colorHex)
+        return AngularGradient(
+            gradient: Gradient(colors: [base, base.opacity(0.1)]),
+            center: .center,
+            startAngle: .degrees(Double(start) * 360),
+            endAngle: .degrees(Double(end) * 360)
+        )
     }
 }
 
