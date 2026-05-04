@@ -11,6 +11,6 @@ enum InsightsSeedData: Sendable {
 actor InsightsMockRepository: Sendable {
     func fetchCycleTrendPages() async -> [CycleTrendPage] {
         try? await Task.sleep(for: .milliseconds(120))
-        return InsightsSeedData.cycleTrendPages
+        return await InsightsSeedData.cycleTrendPages
     }
 }
